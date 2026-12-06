@@ -116,7 +116,7 @@ export default function RegisterCompany() {
         <div className="empty-icon" style={{ margin: '0 0 18px' }}>{done.pending ? <FiClock /> : <FiCheckCircle />}</div>
         <h1>Inscription envoyée</h1>
         <p className="sub">
-          Merci ! Le compte de <b style={{ color: '#fff' }}>{done.name}</b> a bien été créé. Notre équipe va valider votre inscription : vous recevrez un email dès son activation, puis vous pourrez vous connecter avec l’email et le mot de passe choisis.
+          Merci ! Le compte de <b style={{ color: 'var(--ink)' }}>{done.name}</b> a bien été créé. Notre équipe va valider votre inscription : vous recevrez un email dès son activation, puis vous pourrez vous connecter avec l’email et le mot de passe choisis.
         </p>
         <Link to="/login" className="btn btn-primary btn-lg btn-block">Retour à la connexion</Link>
       </AuthShell>
@@ -158,7 +158,7 @@ export default function RegisterCompany() {
           <input type="text" tabIndex={-1} autoComplete="off" value={trap} onChange={(e) => setTrap(e.target.value)} aria-hidden="true" style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, opacity: 0 }} />
           <label className="toggle" style={{ alignItems: 'flex-start' }}>
             <input type="checkbox" checked={terms} onChange={(e) => setTerms(e.target.checked)} style={{ display: 'inline-block', marginTop: 3 }} />
-            <span className="small" style={{ color: '#bdb6a4' }}>J’accepte les conditions d’utilisation de la plateforme et certifie l’exactitude des informations fournies.</span>
+            <span className="small" style={{ color: 'var(--ink-3)' }}>J’accepte les conditions d’utilisation de la plateforme et certifie l’exactitude des informations fournies.</span>
           </label>
           <div className="row" style={{ gap: 10 }}>
             <Button size="lg" icon={FiArrowLeft} onClick={() => setStep(1)} type="button">Retour</Button>
@@ -167,7 +167,7 @@ export default function RegisterCompany() {
         </form>
       )}
 
-      <p className="small mt-3" style={{ color: '#8f8977' }}>
+      <p className="small mt-3" style={{ color: 'var(--muted)' }}>
         Déjà inscrit ? <Link to="/login" style={{ fontWeight: 700 }}>Se connecter</Link>
       </p>
     </AuthShell>

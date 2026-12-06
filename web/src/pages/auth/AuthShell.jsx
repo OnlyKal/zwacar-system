@@ -2,7 +2,7 @@ import { motion } from 'framer-motion'
 import { FiCreditCard, FiRefreshCw, FiShield } from 'react-icons/fi'
 import Logo from '../../components/Logo'
 
-const GOLD = '#d2b65c'
+const GOLD = '#947a26'
 const ease = [0.22, 1, 0.36, 1]
 
 /** Grille de fond animée (traits unis, aucun dégradé). */
@@ -10,8 +10,8 @@ const Grid = () => (
   <svg className="auth-grid" aria-hidden="true">
     <defs>
       <pattern id="auth-cell" width="48" height="48" patternUnits="userSpaceOnUse">
-        <path d="M48 0H0V48" fill="none" stroke="#1d1b15" strokeWidth="1" />
-        <circle cx="0" cy="0" r="1.3" fill="#2c281e" />
+        <path d="M48 0H0V48" fill="none" stroke="#e6e1d4" strokeWidth="1" />
+        <circle cx="0" cy="0" r="1.3" fill="#d6cfbd" />
       </pattern>
     </defs>
     <rect className="auth-grid-move" x="0" y="0" width="200%" height="200%" fill="url(#auth-cell)" />
@@ -22,8 +22,8 @@ const Grid = () => (
 const HudCar = () => (
   <svg viewBox="0 0 760 300" fill="none" aria-hidden="true">
     {/* cotes */}
-    <path className="hud-draw" pathLength="1" d="M40 34 H724 M40 26 V42 M724 26 V42" stroke="#3a352a" strokeWidth="1.5" />
-    <text x="382" y="22" fill="#6f6a5c" fontSize="10" letterSpacing="3" textAnchor="middle" fontFamily="ui-monospace, Menlo, monospace">SENGACAR · FLEET SCAN</text>
+    <path className="hud-draw" pathLength="1" d="M40 34 H724 M40 26 V42 M724 26 V42" stroke="#cdc5b1" strokeWidth="1.5" />
+    <text x="382" y="22" fill="#a39d8e" fontSize="10" letterSpacing="3" textAnchor="middle" fontFamily="ui-monospace, Menlo, monospace">SENGACAR · FLEET SCAN</text>
     {/* carrosserie */}
     <path
       className="hud-draw"
@@ -43,11 +43,11 @@ const HudCar = () => (
         <circle className="hud-draw d2" pathLength="1" cx={cx} cy="212" r="40" stroke={GOLD} strokeWidth="2" />
         <circle className="hud-spin" cx={cx} cy="212" r="27" stroke={GOLD} strokeOpacity=".7" strokeWidth="2" strokeDasharray="6 8" />
         <circle cx={cx} cy="212" r="6" fill={GOLD} />
-        <circle className="hud-spin slow" cx={cx} cy="212" r="52" stroke="#3a352a" strokeWidth="1" strokeDasharray="2 10" />
+        <circle className="hud-spin slow" cx={cx} cy="212" r="52" stroke="#cdc5b1" strokeWidth="1" strokeDasharray="2 10" />
       </g>
     ))}
     {/* sol */}
-    <path d="M0 262 H760" stroke="#2c281e" strokeWidth="1.5" strokeDasharray="4 10" />
+    <path d="M0 262 H760" stroke="#d6cfbd" strokeWidth="1.5" strokeDasharray="4 10" />
     {/* points d'analyse */}
     {[
       [320, 82],
@@ -55,7 +55,7 @@ const HudCar = () => (
       [100, 146],
     ].map(([x, y], i) => (
       <g key={i}>
-        <circle cx={x} cy={y} r="4" fill="#0b0a08" stroke={GOLD} strokeWidth="2" />
+        <circle cx={x} cy={y} r="4" fill="#ffffff" stroke={GOLD} strokeWidth="2" />
         <circle cx={x} cy={y} r="10" stroke={GOLD} strokeOpacity=".35" className="hud-spin slow" strokeDasharray="3 4" />
       </g>
     ))}
@@ -76,7 +76,7 @@ export default function AuthShell({ children }) {
       <div className="auth-visual">
         <div className="brand">
           <div>
-            <Logo height={52} />
+            <Logo variant="dark" height={52} />
             <div className="brand-sub" style={{ marginTop: 6 }}>Plateforme de location de véhicules</div>
           </div>
         </div>
@@ -112,7 +112,7 @@ export default function AuthShell({ children }) {
       <div className="auth-form">
         <motion.div className="auth-card" initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.6, ease }}>
           <div className="brand auth-mini" style={{ padding: 0 }}>
-            <Logo height={44} />
+            <Logo variant="dark" height={44} />
           </div>
           {children}
           <div className="auth-foot"><i /> Connexion sécurisée · session chiffrée</div>

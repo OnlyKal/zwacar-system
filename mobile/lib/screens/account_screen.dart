@@ -21,7 +21,7 @@ class AccountScreen extends StatelessWidget {
     if (!state.isLoggedIn) {
       // Écran de connexion sombre, identique au Web Admin.
       return const AnnotatedRegion<SystemUiOverlayStyle>(
-        value: SystemUiOverlayStyle.light,
+        value: SystemUiOverlayStyle.dark,
         child: Scaffold(backgroundColor: HudColors.bg, body: _AuthForms()),
       );
     }
@@ -356,7 +356,7 @@ class _AuthFormsState extends State<_AuthForms> {
                     style: const TextStyle(
                       fontSize: 30,
                       fontWeight: FontWeight.w800,
-                      color: Colors.white,
+                      color: HudColors.text,
                       letterSpacing: -0.8,
                     ),
                   ),
@@ -533,7 +533,7 @@ class _AuthFormsState extends State<_AuthForms> {
     return base.copyWith(
       textSelectionTheme: const TextSelectionThemeData(
         cursorColor: HudColors.gold,
-        selectionColor: Color(0x55D2B65C),
+        selectionColor: Color(0x55947A26),
         selectionHandleColor: HudColors.gold,
       ),
       inputDecorationTheme: base.inputDecorationTheme.copyWith(
@@ -541,10 +541,10 @@ class _AuthFormsState extends State<_AuthForms> {
         fillColor: HudColors.field,
         labelStyle: const TextStyle(color: HudColors.muted),
         floatingLabelStyle: const TextStyle(color: HudColors.gold),
-        hintStyle: const TextStyle(color: Color(0xFF5F5A4D)),
+        hintStyle: const TextStyle(color: Color(0xFFA39D8E)),
         helperStyle: const TextStyle(color: HudColors.muted),
-        prefixIconColor: const Color(0xFF6F6A5C),
-        suffixIconColor: const Color(0xFF8F8977),
+        prefixIconColor: const Color(0xFFA39D8E),
+        suffixIconColor: const Color(0xFF7C776A),
         contentPadding: const EdgeInsets.symmetric(
           horizontal: 16,
           vertical: 16,
@@ -556,8 +556,8 @@ class _AuthFormsState extends State<_AuthForms> {
         focusedErrorBorder: b(AppColors.red),
       ),
       textTheme: base.textTheme.apply(
-        bodyColor: Colors.white,
-        displayColor: Colors.white,
+        bodyColor: HudColors.text,
+        displayColor: HudColors.text,
       ),
     );
   }
@@ -568,6 +568,6 @@ class _Brand extends StatelessWidget {
   @override
   Widget build(BuildContext context) => const Align(
     alignment: Alignment.centerLeft,
-    child: SengaLogo(height: 36),
+    child: SengaLogo(height: 36, onDark: false),
   );
 }

@@ -2,16 +2,16 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
-/// Couleurs de l'écran de connexion (identiques au Web Admin).
+/// Couleurs de l'écran de connexion — thème clair, identique au Web Admin.
 class HudColors {
-  static const bg = Color(0xFF0B0A08);
-  static const field = Color(0xFF1B1913);
-  static const gold = Color(0xFFD2B65C);
-  static const text = Color(0xFFECE7D8);
-  static const muted = Color(0xFF8F8977);
-  static const line = Color(0xFF1D1B15);
-  static const dot = Color(0xFF2C281E);
-  static const dim = Color(0xFF3A352A);
+  static const bg = Color(0xFFF6F4EE);
+  static const field = Color(0xFFF2EFE7);
+  static const gold = Color(0xFF947A26);
+  static const text = Color(0xFF16140F);
+  static const muted = Color(0xFF7C776A);
+  static const line = Color(0xFFE6E1D4);
+  static const dot = Color(0xFFD6CFBD);
+  static const dim = Color(0xFFCDC5B1);
 }
 
 /// Grille de fond qui défile lentement (traits unis, aucun dégradé).
@@ -280,7 +280,7 @@ class HudChip extends StatelessWidget {
   Widget build(BuildContext context) => Container(
     padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
     decoration: BoxDecoration(
-      color: const Color(0xE61B1913),
+      color: const Color(0xEBFFFFFF),
       borderRadius: BorderRadius.circular(4),
     ),
     child: Column(
@@ -307,7 +307,7 @@ class HudChip extends StatelessWidget {
             ],
           ),
           style: const TextStyle(
-            color: Colors.white,
+            color: HudColors.text,
             fontWeight: FontWeight.w800,
             fontSize: 14,
           ),
