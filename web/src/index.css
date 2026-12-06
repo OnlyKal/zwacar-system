@@ -428,9 +428,6 @@ table.table { width: 100%; border-collapse: collapse; }
   min-height: 100vh; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(420px, 1fr);
   background: var(--a-bg); color: var(--a-text); position: relative; overflow: hidden;
 }
-.auth-grid { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0.9; }
-.auth-grid-move { animation: gridmove 18s linear infinite; }
-@keyframes gridmove { to { transform: translate(-48px, -48px); } }
 .auth-visual { position: relative; z-index: 1; padding: 44px 48px; display: flex; flex-direction: column; justify-content: space-between; gap: 28px; min-width: 0; }
 .auth-visual .brand { padding: 0; }
 .auth .brand-sub { color: var(--a-muted); }
@@ -440,23 +437,6 @@ table.table { width: 100%; border-collapse: collapse; }
 .auth-visual h2 { color: var(--a-text); font-size: clamp(32px, 3.4vw, 50px); line-height: 1.06; font-weight: 800; letter-spacing: -0.04em; max-width: 620px; margin-top: 16px; }
 .auth-visual h2 em { font-style: normal; color: var(--a-gold); }
 .auth-visual p { color: var(--a-muted); max-width: 470px; font-size: 15px; margin: 14px 0 0; }
-.auth-hud { position: relative; width: 100%; max-width: 760px; }
-.auth-hud svg { width: 100%; height: auto; display: block; overflow: visible; }
-.hud-draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 2.4s var(--ease) forwards; }
-.hud-draw.d2 { animation-delay: 0.5s; }
-.hud-draw.d3 { animation-delay: 0.9s; }
-@keyframes draw { to { stroke-dashoffset: 0; } }
-.hud-spin { transform-box: fill-box; transform-origin: center; animation: hudspin 3.2s linear infinite; }
-.hud-spin.slow { animation-duration: 14s; }
-@keyframes hudspin { to { transform: rotate(360deg); } }
-.hud-scan { animation: scan 3.6s ease-in-out infinite; }
-@keyframes scan { 0%, 100% { transform: translateX(0); opacity: 0; } 10%, 90% { opacity: 1; } 50% { transform: translateX(760px); } }
-.hud-chip {
-  position: absolute; display: flex; flex-direction: column; gap: 2px; padding: 10px 14px; border-radius: var(--radius);
-  background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(10px); box-shadow: var(--shadow); font-size: 11px; color: var(--a-muted); letter-spacing: 0.04em; white-space: nowrap;
-}
-.hud-chip strong { color: var(--a-text); font-size: 17px; letter-spacing: -0.02em; font-weight: 800; }
-.hud-chip strong span { color: var(--a-gold); }
 .auth-feats { display: flex; gap: 10px; flex-wrap: wrap; }
 .auth-feats div { display: flex; gap: 8px; align-items: center; color: var(--ink-3); font-size: 12.5px; padding: 8px 12px; border-radius: var(--radius); background: #fff; box-shadow: var(--shadow-sm); }
 .auth-feats svg { color: var(--a-gold); font-size: 15px; }
@@ -519,9 +499,7 @@ table.table { width: 100%; border-collapse: collapse; }
   .hide-sm { display: none !important; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .auth-grid-move, .hud-spin, .hud-scan, .auth .btn-primary::after, .auth-tag i { animation: none; }
-  .hud-draw { animation: none; stroke-dashoffset: 0; }
-}
+    }
 @media print {
   .sidebar, .topbar { display: none; }
   .main { margin: 0; }
@@ -558,3 +536,9 @@ table.table { width: 100%; border-collapse: collapse; }
 .pack-off { position: absolute; top: 6px; right: 6px; background: var(--green); color: #fff; font-size: 10.5px; font-weight: 800; padding: 1px 6px; border-radius: var(--radius-sm); }
 .pack-old { font-size: 11px; color: var(--muted); text-decoration: line-through; }
 .tier-row { display: grid; grid-template-columns: 1fr 1fr auto; gap: 10px; align-items: end; }
+
+/* Connexion : photo de véhicules (remplace l'animation) */
+.auth-photo { position: relative; margin: 0; width: 100%; max-width: 735px; border-radius: var(--radius); overflow: hidden; box-shadow: 0 24px 60px rgba(22, 20, 15, 0.14); }
+.auth-photo img { display: block; width: 100%; height: auto; aspect-ratio: 735 / 322; object-fit: cover; }
+.auth-photo figcaption { position: absolute; left: 14px; bottom: 14px; display: flex; flex-direction: column; gap: 2px; padding: 9px 13px; border-radius: var(--radius); background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(8px); font-size: 11px; letter-spacing: 0.04em; color: var(--a-muted); text-transform: uppercase; }
+.auth-photo figcaption strong { color: var(--a-text); font-size: 14px; letter-spacing: -0.01em; text-transform: none; }

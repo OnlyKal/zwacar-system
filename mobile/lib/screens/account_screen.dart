@@ -290,7 +290,6 @@ class _AuthFormsState extends State<_AuthForms> {
       data: _darkTheme(Theme.of(context)),
       child: Stack(
         children: [
-          const Positioned.fill(child: HudGrid()),
           Form(
             key: _form,
             child: ListView(
@@ -322,25 +321,17 @@ class _AuthFormsState extends State<_AuthForms> {
                     ],
                   ),
                   const SizedBox(height: 18),
-                  const Stack(
-                    clipBehavior: Clip.none,
-                    children: [
-                      HudCar(),
-                      Positioned(
-                        left: 0,
-                        top: 0,
-                        child: HudChip(label: 'RECHERCHE', value: 'Gratuite'),
+                  // Photo de véhicules : illustre l'offre de location (remplace l'animation).
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(6),
+                    child: AspectRatio(
+                      aspectRatio: 735 / 322,
+                      child: Image.asset(
+                        'assets/brand/login-cars.jpg',
+                        fit: BoxFit.cover,
+                        semanticLabel: 'Véhicules disponibles à la location',
                       ),
-                      Positioned(
-                        right: 0,
-                        top: 0,
-                        child: HudChip(
-                          label: 'CONTACT',
-                          value: 'Direct',
-                          accent: '24/7',
-                        ),
-                      ),
-                    ],
+                    ),
                   ),
                   const SizedBox(height: 14),
                 ],
