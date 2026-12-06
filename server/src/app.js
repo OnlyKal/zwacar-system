@@ -84,7 +84,8 @@ if (config.serveWeb) {
   app.use(express.static(config.webDist, { index: false, maxAge: '7d', setHeaders: (res, file) => file.endsWith('.html') && res.setHeader('Cache-Control', 'no-cache') }));
   // Repli SPA : toute route non-API renvoie l'application.
   app.use((req, res, next) => {
-    if (req.method !== 'GET' || req.path.startsWith('/api') || req.path.startsWith('/uploads')) return next();
+    // Fichier introuvable (extension) → 404, jamais la page HTML à la place d'une image ou d'un script.
+    if (req.method !== 'GET' || req.path.startsWith('/api') || req.path.startsWith('/uploads') || /\.[a-z0-9]+$/i.test(req.path)) return next();
     res.setHeader('Cache-Control', 'no-cache');
     res.sendFile(index);
   });

@@ -64,6 +64,25 @@ async function main() {
   for (const [f, s, o] of [['favicon-32.png', 32, {}], ['favicon-192.png', 192, {}], ['apple-touch-icon.png', 180, { opaque: true }], ['icon-512.png', 512, {}]]) {
     await (await icon(s, o)).toFile(out('web/public', f));
   }
+  // favicon.ico (PNG 16, 32 et 48 px dans un conteneur ICO) : demandé d'office par les navigateurs.
+  const sizes = [16, 32, 48];
+  const pngs = await Promise.all(sizes.map(async (sz) => (await icon(sz)).toBuffer()));
+  const head = Buffer.alloc(6 + 16 * sizes.length);
+  head.writeUInt16LE(0, 0);
+  head.writeUInt16LE(1, 2);
+  head.writeUInt16LE(sizes.length, 4);
+  let offset = head.length;
+  sizes.forEach((sz, i) => {
+    const e = 6 + 16 * i;
+    head.writeUInt8(sz, e);
+    head.writeUInt8(sz, e + 1);
+    head.writeUInt16LE(1, e + 4);
+    head.writeUInt16LE(32, e + 6);
+    head.writeUInt32LE(pngs[i].length, e + 8);
+    head.writeUInt32LE(offset, e + 12);
+    offset += pngs[i].length;
+  });
+  fs.writeFileSync(out('web/public/favicon.ico'), Buffer.concat([head, ...pngs]));
   for (const old of ['favicon.svg', 'logo.svg', 'logo-512.png']) fs.rmSync(out('web/public', old), { force: true });
   done.push('web/public (brand/logo-dark.png, brand/logo-light.png, favicon-32/192, apple-touch-icon, icon-512)');
 
