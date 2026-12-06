@@ -3,7 +3,7 @@ import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { useAuth } from './context/AuthContext'
 import Layout from './components/Layout'
 import { Loader } from './components/ui'
-import Logo from './components/Logo'
+import { LogoIcon } from './components/Logo'
 
 const Login = lazy(() => import('./pages/auth/Login'))
 const ForgotPassword = lazy(() => import('./pages/auth/ForgotPassword'))
@@ -33,7 +33,7 @@ const Wallet = lazy(() => import('./pages/company/Wallet'))
 function FullLoader() {
   return (
     <div className="fullscreen-loader">
-      <Logo size={56} className="brand-logo pulse-logo" />
+      <LogoIcon size={64} className="pulse-logo" />
     </div>
   )
 }

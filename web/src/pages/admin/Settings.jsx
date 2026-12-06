@@ -202,7 +202,7 @@ function Smtp({ initial, onSaved }) {
           <ol className="small muted" style={{ paddingLeft: 18, margin: 0, lineHeight: 1.8 }}>
             <li>Activez la validation en deux étapes sur le compte Google.</li>
             <li>Ouvrez « Sécurité » → « Mots de passe des applications ».</li>
-            <li>Créez un mot de passe pour « ZwaCar » et copiez les 16 caractères.</li>
+            <li>Créez un mot de passe pour « SengaCar » et copiez les 16 caractères.</li>
             <li>Collez-le ici, enregistrez puis testez.</li>
           </ol>
         </Card>
@@ -263,7 +263,7 @@ function Flexpay() {
           {initial.enabled && initial.hasToken && initial.merchant ? <Badge tone="green">Actif</Badge> : <Badge tone="amber">Non configuré</Badge>}
         </div>
         <div className="form-grid">
-          <Field label="Code marchand FlexPay" required error={errors.merchant}><Input value={f.merchant} onChange={set('merchant')} placeholder="ZWACAR" /></Field>
+          <Field label="Code marchand FlexPay" required error={errors.merchant}><Input value={f.merchant} onChange={set('merchant')} placeholder="SENGACAR" /></Field>
           <Field label="Jeton d’autorisation (token)" error={errors.token} hint={initial.hasToken ? 'Laisser vide pour conserver le jeton actuel' : 'Fourni par FlexPay (avec ou sans « Bearer »)'}>
             <div className="input-icon"><FiLock /><input className="input" type="password" autoComplete="new-password" value={f.token} onChange={set('token')} placeholder={initial.hasToken ? '••••••••••••••••' : 'eyJhbGciOi…'} /></div>
           </Field>
@@ -293,7 +293,7 @@ function Flexpay() {
           <ol className="small muted" style={{ paddingLeft: 18, margin: 0, lineHeight: 1.8 }}>
             <li>L’entreprise choisit un pack et saisit son numéro Mobile Money.</li>
             <li>FlexPay envoie une demande de paiement sur son téléphone ; elle valide avec son code PIN.</li>
-            <li>FlexPay notifie ZwaCar (callback) ; le paiement est revérifié puis les crédits sont ajoutés.</li>
+            <li>FlexPay notifie SengaCar (callback) ; le paiement est revérifié puis les crédits sont ajoutés.</li>
             <li>Sans callback, une vérification automatique a lieu toutes les 2 minutes (expiration après 48 h).</li>
           </ol>
         </Card>

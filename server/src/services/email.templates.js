@@ -1,5 +1,5 @@
 /**
- * Modèles d'emails HTML (charte ZwaCar — couleur principale #947A26).
+ * Modèles d'emails HTML (charte SengaCar — couleur principale #947A26).
  * Chaque modèle renvoie { subject, html, text }.
  */
 const config = require('../config');
@@ -13,8 +13,7 @@ function layout({ platformName, title, intro, body = '', cta, footer }) {
 <table width="100%" cellpadding="0" cellspacing="0" style="padding:32px 12px"><tr><td align="center">
 <table width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,.06)">
 <tr><td style="background:#16140f;padding:28px 32px">
-  <img src="cid:zwacar-logo" width="36" height="36" alt="ZwaCar" style="display:inline-block;width:36px;height:36px;border:0;vertical-align:middle">
-  <span style="color:#fff;font-size:20px;font-weight:700;margin-left:10px;vertical-align:middle">${esc(platformName)}</span>
+  <img src="cid:sengacar-logo" width="150" alt="${esc(platformName)}" style="display:block;width:150px;height:auto;border:0">
 </td></tr>
 <tr><td style="padding:36px 32px 12px">
   <h1 style="margin:0 0 14px;font-size:22px;color:#16140f">${esc(title)}</h1>

@@ -81,7 +81,7 @@ function parse(buffer) {
   } catch {
     throw AppError.badRequest('Fichier de sauvegarde illisible');
   }
-  if (json.app !== 'zwacar' || !json.tables) throw AppError.badRequest('Ce fichier n’est pas une sauvegarde ZwaCar');
+  if (json.app !== 'zwacar' || !json.tables) throw AppError.badRequest('Ce fichier n’est pas une sauvegarde SengaCar');
   return json;
 }
 

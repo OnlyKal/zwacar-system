@@ -1,6 +1,6 @@
 # zwacar
 
-ZwaCar — location de véhicules
+SengaCar — location de véhicules
 
 ## Getting Started
 

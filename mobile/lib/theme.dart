@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-/// Charte graphique ZwaCar — couleur principale #947A26.
+/// Charte graphique SengaCar — couleur principale #947A26.
 class AppColors {
   static const gold = Color(0xFF947A26);
   static const goldLight = Color(0xFFC9B26A);

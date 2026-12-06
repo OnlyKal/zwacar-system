@@ -17,19 +17,11 @@ const fmtDate = (d, withTime = false) =>
 const money = (v, cur = 'USD') => `${Number(v || 0).toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).replace(/ | /g, ' ')} ${cur}`;
 const int = (v) => Number(v || 0).toLocaleString('fr-FR').replace(/ | /g, ' ');
 
-/** Logo vectoriel ZwaCar (même tracé que le Web Admin et l'application). */
-function drawLogo(doc, x, y, size = 34) {
-  const logo = require('../assets/logo');
-  const k = size / 64;
-  doc.save().translate(x, y).scale(k);
-  doc.roundedRect(0, 0, 64, 64, 6).fill(logo.COLORS.gold);
-  doc.path(logo.CAR).fill(logo.COLORS.white, 'even-odd');
-  doc.path(logo.Z).fill(logo.COLORS.white);
-  for (const [cx, cy] of logo.WHEELS) {
-    doc.circle(cx, cy, 4.7).fill(logo.COLORS.ink);
-    doc.circle(cx, cy, 1.7).fill(logo.COLORS.white);
-  }
-  doc.restore();
+/** Logo officiel SengaCar (images générées par `npm run brand`). */
+const LOGO_LIGHT = require('path').join(__dirname, '../assets/brand/logo-light.png'); // fonds sombres
+const LOGO_DARK = require('path').join(__dirname, '../assets/brand/logo-dark.png'); // fonds clairs
+function drawLogo(doc, x, y, height, variant = 'light') {
+  doc.image(variant === 'light' ? LOGO_LIGHT : LOGO_DARK, x, y, { height });
 }
 
 class Builder {
@@ -53,9 +45,8 @@ class Builder {
     const { doc, meta } = this;
     const g = meta.general;
     doc.rect(0, 0, doc.page.width, 92).fill(C.dark);
-    drawLogo(doc, this.left, 29);
-    doc.fillColor('#ffffff').font('Helvetica-Bold').fontSize(19).text(g.platformName, this.left + 46, 33, { lineBreak: false });
-    doc.fillColor('#c9c3b2').font('Helvetica').fontSize(8).text('Plateforme de location de véhicules', this.left + 46, 56, { lineBreak: false });
+    drawLogo(doc, this.left, 22, 36, 'light');
+    doc.fillColor('#c9c3b2').font('Helvetica').fontSize(8).text('Plateforme de location de véhicules', this.left, 63, { lineBreak: false });
     doc
       .fillColor('#d9d4c5')
       .fontSize(8)
@@ -83,8 +74,7 @@ class Builder {
   /** En-tête réduit des pages suivantes. */
   miniHeader() {
     const { doc, meta } = this;
-    drawLogo(doc, this.left, 22, 20);
-    doc.fillColor(C.dark).font('Helvetica-Bold').fontSize(10).text(meta.general.platformName, this.left + 28, 27, { lineBreak: false });
+    drawLogo(doc, this.left, 22, 18, 'dark');
     doc.fillColor(C.muted).font('Helvetica').fontSize(8).text(`${meta.title} — ${meta.reference}`, this.left, 28, { width: this.width, align: 'right' });
     doc.moveTo(this.left, 52).lineTo(this.left + this.width, 52).lineWidth(0.6).strokeColor(C.line).stroke();
     doc.y = 68;

@@ -23,7 +23,7 @@ const HudCar = () => (
   <svg viewBox="0 0 760 300" fill="none" aria-hidden="true">
     {/* cotes */}
     <path className="hud-draw" pathLength="1" d="M40 34 H724 M40 26 V42 M724 26 V42" stroke="#3a352a" strokeWidth="1.5" />
-    <text x="382" y="22" fill="#6f6a5c" fontSize="10" letterSpacing="3" textAnchor="middle" fontFamily="ui-monospace, Menlo, monospace">ZWACAR · FLEET SCAN</text>
+    <text x="382" y="22" fill="#6f6a5c" fontSize="10" letterSpacing="3" textAnchor="middle" fontFamily="ui-monospace, Menlo, monospace">SENGACAR · FLEET SCAN</text>
     {/* carrosserie */}
     <path
       className="hud-draw"
@@ -75,10 +75,9 @@ export default function AuthShell({ children }) {
       <Grid />
       <div className="auth-visual">
         <div className="brand">
-          <Logo size={44} />
           <div>
-            <div className="brand-name">ZwaCar</div>
-            <div className="brand-sub">Plateforme de location de véhicules</div>
+            <Logo height={52} />
+            <div className="brand-sub" style={{ marginTop: 6 }}>Plateforme de location de véhicules</div>
           </div>
         </div>
 
@@ -113,8 +112,7 @@ export default function AuthShell({ children }) {
       <div className="auth-form">
         <motion.div className="auth-card" initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.6, ease }}>
           <div className="brand auth-mini" style={{ padding: 0 }}>
-            <Logo size={44} />
-            <div className="brand-name">ZwaCar</div>
+            <Logo height={44} />
           </div>
           {children}
           <div className="auth-foot"><i /> Connexion sécurisée · session chiffrée</div>

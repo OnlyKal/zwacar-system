@@ -38,7 +38,7 @@ const SMTP_DEFAULTS = {
   secure: 'tls', // 'tls' (STARTTLS, port 587) | 'ssl' (port 465) | 'none'
   user: '',
   password: '',
-  fromName: 'ZwaCar',
+  fromName: 'SengaCar',
   replyTo: '',
   enabled: false,
 };

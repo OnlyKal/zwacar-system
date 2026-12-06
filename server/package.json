@@ -1,7 +1,7 @@
 {
   "name": "zwacar-server",
   "version": "1.0.0",
-  "description": "ZwaCar — API REST de la plateforme de location de véhicules",
+  "description": "SengaCar — API REST de la plateforme de location de véhicules",
   "main": "src/server.js",
   "private": true,
   "scripts": {

@@ -18,18 +18,18 @@ void main() {
   runApp(
     ChangeNotifierProvider(
       create: (_) => AppState()..init(),
-      child: const ZwaCarApp(),
+      child: const SengaCarApp(),
     ),
   );
 }
 
-class ZwaCarApp extends StatelessWidget {
-  const ZwaCarApp({super.key});
+class SengaCarApp extends StatelessWidget {
+  const SengaCarApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'ZwaCar',
+      title: 'SengaCar',
       debugShowCheckedModeBanner: false,
       theme: buildTheme(),
       home: const _Root(),
@@ -63,16 +63,7 @@ class _Splash extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const ZwaLogo(size: 76),
-            const SizedBox(height: 18),
-            const Text(
-              'ZwaCar',
-              style: TextStyle(
-                color: Colors.white,
-                fontSize: 26,
-                fontWeight: FontWeight.w800,
-              ),
-            ),
+            const SengaLogo(height: 64),
             const SizedBox(height: 4),
             const Text(
               'Location de véhicules',

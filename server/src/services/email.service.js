@@ -8,8 +8,8 @@ const settings = require('./settings.service');
 const { templates } = require('./email.templates');
 const { EmailLog } = require('../models');
 
-// Logo intégré aux emails (référencé par cid:zwacar-logo dans les modèles).
-const LOGO_ATTACHMENT = { filename: 'zwacar-logo.png', path: require('path').join(__dirname, '../assets/logo-email.png'), cid: 'zwacar-logo' };
+// Logo intégré aux emails (référencé par cid:sengacar-logo dans les modèles).
+const LOGO_ATTACHMENT = { filename: 'sengacar-logo.png', path: require('path').join(__dirname, '../assets/logo-email.png'), cid: 'sengacar-logo' };
 
 function buildTransport(smtp) {
   const port = Number(smtp.port) || 587;

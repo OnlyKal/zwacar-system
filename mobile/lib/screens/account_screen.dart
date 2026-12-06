@@ -566,18 +566,8 @@ class _AuthFormsState extends State<_AuthForms> {
 class _Brand extends StatelessWidget {
   const _Brand();
   @override
-  Widget build(BuildContext context) => Row(
-    children: [
-      const ZwaLogo(size: 38),
-      const SizedBox(width: 10),
-      const Text(
-        'ZwaCar',
-        style: TextStyle(
-          color: Colors.white,
-          fontSize: 19,
-          fontWeight: FontWeight.w800,
-        ),
-      ),
-    ],
+  Widget build(BuildContext context) => const Align(
+    alignment: Alignment.centerLeft,
+    child: SengaLogo(height: 36),
   );
 }

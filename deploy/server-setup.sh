@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # =====================================================================
-# ZwaCar — installation / mise à jour sur le VPS (Ubuntu / Debian), en root.
+# SengaCar — installation / mise à jour sur le VPS (Ubuntu / Debian), en root.
 #   Domaine : www.zwacar.space (zwacar.space redirigé)    Dossier : /opt/zwacar
 #
 # Idempotent : peut être relancé à chaque déploiement.
@@ -14,9 +14,9 @@ set -euo pipefail
 APP_DIR=/opt/zwacar
 DOMAIN=www.zwacar.space
 APEX=zwacar.space
-PORT=${ZWACAR_PORT:-4100}
-ADMIN_EMAIL=${ZWACAR_ADMIN_EMAIL:-admin@zwacar.space}
-CERT_EMAIL=${ZWACAR_CERT_EMAIL:-$ADMIN_EMAIL}
+PORT=${SENGACAR_PORT:-4100}
+ADMIN_EMAIL=${SENGACAR_ADMIN_EMAIL:-admin@zwacar.space}
+CERT_EMAIL=${SENGACAR_CERT_EMAIL:-$ADMIN_EMAIL}
 
 log() { printf '\n\033[1;33m[zwacar]\033[0m %s\n' "$*"; }
 rand() { openssl rand -hex "$1"; }
@@ -43,9 +43,9 @@ fi
 command -v pm2 >/dev/null || { log "Installation de PM2"; npm install -g pm2 >/dev/null; }
 systemctl enable --now mysql nginx >/dev/null 2>&1 || true
 
-# Le port de l'API doit être libre (ou déjà utilisé par ZwaCar).
+# Le port de l'API doit être libre (ou déjà utilisé par SengaCar).
 if ss -ltnp 2>/dev/null | grep -q ":$PORT " && ! pm2 describe zwacar-api >/dev/null 2>&1; then
-  echo "Le port $PORT est déjà utilisé par un autre service. Relancez avec ZWACAR_PORT=<port libre>."; exit 1
+  echo "Le port $PORT est déjà utilisé par un autre service. Relancez avec SENGACAR_PORT=<port libre>."; exit 1
 fi
 
 # ---------- 2. Configuration (.env) — créée une seule fois ----------
@@ -66,7 +66,7 @@ SQL
   cat > "$ENV_FILE" <<ENV
 NODE_ENV=production
 PORT=$PORT
-APP_NAME=ZwaCar
+APP_NAME=SengaCar
 WEB_URL=https://$DOMAIN
 API_URL=https://$DOMAIN
 CORS_ORIGINS=https://$DOMAIN,https://$APEX

@@ -58,7 +58,7 @@ const FEATURES = [
 // Deux moyens de rechargement : Mobile Money en ligne (FlexPay) ou demande validée par le Super Administrateur.
 const METHODS = [
   { code: 'flexpay_mobile', name: 'Mobile Money (M-Pesa, Orange, Airtel, Afrimoney)', provider: 'flexpay_mobile', icon: 'mobile', sortOrder: 0, instructions: 'Paiement sécurisé FlexPay : validez la demande reçue sur votre téléphone avec votre code PIN. Vos crédits sont ajoutés automatiquement.' },
-  { code: 'request', name: 'Demande de recharge', provider: 'manual', icon: 'request', sortOrder: 1, instructions: 'Votre demande est transmise à l’équipe ZwaCar. Effectuez le paiement selon les modalités qui vous seront communiquées en indiquant la référence ci-dessous ; vos crédits seront ajoutés dès validation.' },
+  { code: 'request', name: 'Demande de recharge', provider: 'manual', icon: 'request', sortOrder: 1, instructions: 'Votre demande est transmise à l’équipe SengaCar. Effectuez le paiement selon les modalités qui vous seront communiquées en indiquant la référence ci-dessous ; vos crédits seront ajoutés dès validation.' },
 ]
 
 /* ---------------- Illustrations des véhicules de démo ---------------- */

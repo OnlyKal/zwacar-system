@@ -1,6 +1,6 @@
 /* eslint-disable react-refresh/only-export-components */
 /**
- * Bibliothèque de composants d'interface ZwaCar.
+ * Bibliothèque de composants d'interface SengaCar.
  */
 import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'

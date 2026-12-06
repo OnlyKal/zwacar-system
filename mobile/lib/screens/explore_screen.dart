@@ -233,30 +233,14 @@ class _Header extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            children: [
-              const ZwaLogo(size: 38),
-              const SizedBox(width: 10),
-              const Text(
-                'ZwaCar',
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 20,
-                  fontWeight: FontWeight.w800,
-                ),
-              ),
-            ],
-          ),
+          const SengaLogo(height: 34),
           const SizedBox(height: 22),
           Row(
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
                 userName != null ? 'Bonjour $userName' : 'Bonjour',
-                style: const TextStyle(
-                  color: Color(0xFFC9C3B2),
-                  fontSize: 14,
-                ),
+                style: const TextStyle(color: Color(0xFFC9C3B2), fontSize: 14),
               ),
               const SizedBox(width: 6),
               const Icon(

@@ -129,10 +129,9 @@ export default function Layout() {
     <div className="app">
       <aside className={`sidebar ${open ? 'open' : ''}`}>
         <Link to={isSuperAdmin ? '/admin' : '/company'} className="brand">
-          <Logo />
           <div>
-            <div className="brand-name">ZwaCar</div>
-            <div className="brand-sub">{isSuperAdmin ? 'Super Administration' : user.company?.name}</div>
+            <Logo height={34} />
+            <div className="brand-sub" style={{ marginTop: 6 }}>{isSuperAdmin ? 'Super Administration' : user.company?.name}</div>
           </div>
         </Link>
         <nav className="nav">
@@ -183,7 +182,7 @@ export default function Layout() {
                 <motion.div className="dropdown" initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.18 }}>
                   <div style={{ padding: '10px 12px' }}>
                     <div className="strong">{user.email}</div>
-                    <div className="small muted">{user.company?.name || 'Plateforme ZwaCar'}</div>
+                    <div className="small muted">{user.company?.name || 'Plateforme SengaCar'}</div>
                   </div>
                   <hr />
                   <Link to="/account" onClick={() => setMenu(false)}>

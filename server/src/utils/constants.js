@@ -67,7 +67,7 @@ const DRIVER_MODES = { NONE: 'none', OPTIONAL: 'optional', INCLUDED: 'included' 
 /** Valeurs par défaut des paramètres de plateforme (modifiables par le super admin). */
 const DEFAULT_SETTINGS = {
   general: {
-    platformName: 'ZwaCar',
+    platformName: 'SengaCar',
     supportEmail: 'support@zwacar.com',
     supportPhone: '+243 000 000 000',
     address: 'Kinshasa, RD Congo',

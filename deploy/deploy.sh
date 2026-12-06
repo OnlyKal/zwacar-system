@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # =====================================================================
-# ZwaCar — déploiement depuis le poste de développement vers le VPS.
+# SengaCar — déploiement depuis le poste de développement vers le VPS.
 #   ./deploy/deploy.sh                          (clé ~/.ssh/id_ed25519_zwacar si présente)
 #   ./deploy/deploy.sh "Message du commit"       (message facultatif pour GitHub)
 #   NO_PUSH=1 ./deploy/deploy.sh                 (déployer sans pousser sur GitHub)

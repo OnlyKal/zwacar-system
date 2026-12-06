@@ -1,6 +1,6 @@
 /* eslint-disable react-refresh/only-export-components */
 /**
- * Graphiques thémés (Recharts) — palette ZwaCar.
+ * Graphiques thémés (Recharts) — palette SengaCar.
  */
 import { Area, AreaChart, Bar, BarChart, CartesianGrid, Cell, Line, LineChart, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { fmtMonth } from '../utils/format'

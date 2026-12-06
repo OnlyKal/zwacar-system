@@ -1,5 +1,5 @@
 /**
- * PM2 — démarrage et redémarrage automatique de l'API ZwaCar.
+ * PM2 — démarrage et redémarrage automatique de l'API SengaCar.
  *   cd server && pm2 start ../deploy/ecosystem.config.cjs && pm2 save && pm2 startup
  * Une seule instance : les tâches planifiées (renouvellements, paiements, sauvegardes) ne doivent tourner qu'une fois.
  */

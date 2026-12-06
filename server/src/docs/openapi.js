@@ -92,7 +92,7 @@ const E = [
   ['put', '/settings/smtp', 'Paramètres', 'Configuration Gmail SMTP (chiffrée)'],
   ['post', '/settings/smtp/test', 'Paramètres', 'Tester la configuration SMTP', true, { to: 'moi@gmail.com' }],
   ['get', '/settings/flexpay', 'Paramètres', 'Configuration FlexPay (jeton jamais renvoyé) + URL de callback'],
-  ['put', '/settings/flexpay', 'Paramètres', 'Configuration FlexPay (chiffrée)', true, { enabled: true, merchant: 'ZWACAR', token: '…' }],
+  ['put', '/settings/flexpay', 'Paramètres', 'Configuration FlexPay (chiffrée)', true, { enabled: true, merchant: 'SENGACAR', token: '…' }],
   ['post', '/settings/flexpay/test', 'Paramètres', 'Tester la connexion FlexPay'],
   ['post', '/settings/notify', 'Paramètres', 'Notification administrative par email'],
   ['get', '/stats/admin', 'Statistiques', 'Tableau de bord super admin'],

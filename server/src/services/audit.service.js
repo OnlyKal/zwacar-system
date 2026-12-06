@@ -27,7 +27,7 @@ async function log(req, action, { entityType, entityId, description, metadata, c
  * Vue « entreprise » du journal : les actions du Super Administrateur apparaissent comme
  * « Administration <plateforme> », sans identité, email, adresse IP ni métadonnées techniques.
  */
-function maskForCompany(rows, platformName = 'ZwaCar') {
+function maskForCompany(rows, platformName = 'SengaCar') {
   return rows.map((r) => {
     const j = r.toJSON ? r.toJSON() : { ...r };
     if (j.user?.role === 'super_admin') {

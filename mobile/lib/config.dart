@@ -6,9 +6,8 @@
 class AppConfig {
   static const String _fromEnv = String.fromEnvironment('API_URL');
 
-  static String get apiUrl =>
-      _fromEnv.isNotEmpty ? _fromEnv : productionApiUrl;
+  static String get apiUrl => _fromEnv.isNotEmpty ? _fromEnv : productionApiUrl;
 
   static const productionApiUrl = 'https://www.zwacar.space/api';
-  static const appName = 'ZwaCar';
+  static const appName = 'SengaCar';
 }

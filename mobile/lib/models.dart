@@ -218,7 +218,7 @@ class PublicConfig {
         )
         .toList();
     return PublicConfig(
-      platformName: j['platformName'] ?? 'ZwaCar',
+      platformName: j['platformName'] ?? 'SengaCar',
       currency: j['currency'] ?? 'USD',
       supportEmail: j['supportEmail'],
       supportPhone: j['supportPhone'],

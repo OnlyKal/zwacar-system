@@ -15,7 +15,7 @@ class ApiException implements Exception {
   String toString() => message;
 }
 
-/// Client HTTP de l'API ZwaCar (endpoints publics + compte client).
+/// Client HTTP de l'API SengaCar (endpoints publics + compte client).
 /// Le refresh token est stocké localement et utilisé pour renouveler l'access token.
 class Api {
   Api._();

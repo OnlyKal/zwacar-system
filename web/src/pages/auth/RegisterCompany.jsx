@@ -85,7 +85,7 @@ export default function RegisterCompany() {
       } else {
         // Inscription sans validation : connexion directe.
         await login(a.email.trim(), a.password)
-        toast.success('Bienvenue sur ZwaCar !')
+        toast.success('Bienvenue sur SengaCar !')
         nav('/company', { replace: true })
       }
     } catch (ex) {

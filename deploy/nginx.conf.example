@@ -1,4 +1,4 @@
-# Nginx — reverse proxy HTTPS vers l'API ZwaCar (qui sert aussi le Web Admin avec SERVE_WEB=true).
+# Nginx — reverse proxy HTTPS vers l'API SengaCar (qui sert aussi le Web Admin avec SERVE_WEB=true).
 # Certificat : certbot --nginx -d zwacar.votredomaine.com
 server {
     listen 80;

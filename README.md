@@ -1,4 +1,4 @@
-# ZwaCar — Plateforme de location de véhicules
+# SengaCar — Plateforme de location de véhicules
 
 Plateforme de mise en relation entre **entreprises propriétaires de véhicules** et **clients**.
 
@@ -149,7 +149,7 @@ NO_PUSH=1 ./deploy/deploy.sh                # déployer sans pousser sur GitHub
 
 Après un déploiement réussi (site vérifié sur `/api/health`), le script enregistre les modifications et les **pousse sur GitHub** (`OnlyKal/zwacar-system`, branche courante). En cas d’échec du déploiement, rien n’est poussé.
 
-Le script compile le Web Admin, envoie le code dans `/opt/zwacar` (jamais `.env` ni `storage/`), puis exécute `deploy/server-setup.sh` sur le serveur : Node 22, MySQL, Nginx, Certbot et PM2 si absents ; base `zwacar` et utilisateur dédié ; `server/.env` avec secrets aléatoires (créé une seule fois) ; super administrateur `admin@zwacar.space` (mot de passe initial affiché une seule fois) ; HTTPS Let’s Encrypt pour `www.zwacar.space` et `zwacar.space` (redirigé). Relancer le même script met l’application à jour sans toucher aux données. Variables facultatives : `ZWACAR_PORT` (défaut 4100), `ZWACAR_ADMIN_EMAIL`, `ZWACAR_CERT_EMAIL`.
+Le script compile le Web Admin, envoie le code dans `/opt/zwacar` (jamais `.env` ni `storage/`), puis exécute `deploy/server-setup.sh` sur le serveur : Node 22, MySQL, Nginx, Certbot et PM2 si absents ; base `zwacar` et utilisateur dédié ; `server/.env` avec secrets aléatoires (créé une seule fois) ; super administrateur `admin@zwacar.space` (mot de passe initial affiché une seule fois) ; HTTPS Let’s Encrypt pour `www.zwacar.space` et `zwacar.space` (redirigé). Relancer le même script met l’application à jour sans toucher aux données. Variables facultatives : `SENGACAR_PORT` (défaut 4100), `SENGACAR_ADMIN_EMAIL`, `SENGACAR_CERT_EMAIL`.
 
 Application mobile : identifiant **`com.zwacar.app`** (Android et iOS) ; la version publiée utilise automatiquement `https://www.zwacar.space/api`.
 

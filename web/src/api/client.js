@@ -1,5 +1,5 @@
 /**
- * Client HTTP de l'API ZwaCar.
+ * Client HTTP de l'API SengaCar.
  *  - L'access token est conservé en mémoire uniquement (pas de localStorage → limite l'impact d'une XSS).
  *  - Le refresh token est un cookie httpOnly géré par le navigateur.
  *  - Sur 401, une seule tentative de rafraîchissement est lancée et les requêtes en attente sont rejouées.

@@ -112,7 +112,7 @@ async function check(orderNumber) {
 async function testConnection(override) {
   const c = { ...(await getConfig()), ...(override || {}) };
   if (!c.token) throw AppError.badRequest('Jeton d’autorisation manquant');
-  const r = await call(`${c.checkUrl.replace(/\/+$/, '')}/ZWACAR-CONNECTION-TEST`, { token: c.token });
+  const r = await call(`${c.checkUrl.replace(/\/+$/, '')}/SENGACAR-CONNECTION-TEST`, { token: c.token });
   return { ok: true, message: r.message || 'Connexion établie' };
 }
 

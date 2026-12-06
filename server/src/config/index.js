@@ -22,7 +22,7 @@ const config = {
   isProd: env === 'production',
   isTest: env === 'test',
   port: Number(process.env.PORT || 4100),
-  appName: process.env.APP_NAME || 'ZwaCar',
+  appName: process.env.APP_NAME || 'SengaCar',
   webUrl: process.env.WEB_URL || 'http://localhost:5180',
   apiUrl: process.env.API_URL || `http://localhost:${process.env.PORT || 4100}`,
   corsOrigins: (process.env.CORS_ORIGINS || 'http://localhost:5180')

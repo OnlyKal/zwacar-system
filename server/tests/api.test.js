@@ -346,7 +346,7 @@ test('PDF : facture, reçu et rapports générés ; rapport entreprises réserv�
 
 test('SMTP : mot de passe chiffré en base et jamais renvoyé par l’API', async () => {
   const secret = 'abcd efgh ijkl mnop';
-  const r = await api.put('/api/settings/smtp').set(bearer(ctx.admin)).send({ host: 'smtp.gmail.com', port: 587, secure: 'tls', user: 'expediteur@gmail.com', password: secret, fromName: 'ZwaCar', replyTo: 'support@zwacar.com', enabled: true });
+  const r = await api.put('/api/settings/smtp').set(bearer(ctx.admin)).send({ host: 'smtp.gmail.com', port: 587, secure: 'tls', user: 'expediteur@gmail.com', password: secret, fromName: 'SengaCar', replyTo: 'support@zwacar.com', enabled: true });
   assert.equal(r.status, 200);
   assert.equal(r.body.data.password, undefined);
   assert.equal(r.body.data.hasPassword, true);
@@ -419,7 +419,7 @@ test('FlexPay : configuration chiffrée, moyen masqué tant qu’il n’est pas 
   assert.ok(!before.body.data.some((m) => m.id === ctx.fpMethod), 'masqué tant que FlexPay n’est pas configuré');
   assert.equal((await api.post('/api/payments/topup').set(bearer(ctx.tokenA)).send({ packs: 1, paymentMethodId: ctx.fpMethod, phone: '0812345678' })).status, 400);
 
-  const put = await api.put('/api/settings/flexpay').set(bearer(ctx.admin)).send({ enabled: true, merchant: 'ZWACAR', token: 'Bearer secret-token-123' });
+  const put = await api.put('/api/settings/flexpay').set(bearer(ctx.admin)).send({ enabled: true, merchant: 'SENGACAR', token: 'Bearer secret-token-123' });
   assert.equal(put.status, 200, JSON.stringify(put.body));
   assert.equal(put.body.data.token, undefined);
   assert.equal(put.body.data.hasToken, true);
@@ -450,7 +450,7 @@ test('FlexPay Mobile Money : demande envoyée, callback falsifié ignoré, créd
     const sent = fake.calls.find((c) => c.url.endsWith('/paymentService'));
     assert.deepEqual(
       { merchant: sent.body.merchant, type: sent.body.type, phone: sent.body.phone, amount: sent.body.amount, currency: sent.body.currency },
-      { merchant: 'ZWACAR', type: '1', phone: '243812345678', amount: '15.00', currency: 'USD' }
+      { merchant: 'SENGACAR', type: '1', phone: '243812345678', amount: '15.00', currency: 'USD' }
     );
     assert.match(sent.body.callbackUrl, /\/api\/payments\/webhook\/flexpay$/);
     const pay = r.body.data;
